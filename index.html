@@ -9,7 +9,7 @@
     <!-- Favicon en assets -->
     <link rel="icon" type="image/png" href="assets/favicon.png">
 
-    <!-- Tailwind CSS para estilização rápida e performática -->
+    <!-- Tailwind CSS: Framework base para performance extrema -->
     <script src="https://cdn.tailwindcss.com"></script>
     
     <!-- Google Fonts: Playfair Display para elegância e Inter para usabilidade -->
@@ -21,8 +21,11 @@
     <style>
         :root {
             --accent: #c5a059;
+            --accent-light: #e2c99a;
             --bg-dark: #0a0a0a;
-            --glass: rgba(255, 255, 255, 0.03);
+            --glass: rgba(255, 255, 255, 0.02);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --easing: cubic-bezier(0.16, 1, 0.3, 1);
         }
 
         body {
@@ -30,29 +33,51 @@
             background-color: var(--bg-dark);
             color: #ffffff;
             -webkit-font-smoothing: antialiased;
+            letter-spacing: -0.01em;
         }
 
         .serif { font-family: 'Playfair Display', serif; }
 
         .glass-panel {
             background: var(--glass);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border: 1px solid rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
         }
 
         .coffee-gradient {
-            background: linear-gradient(135deg, #c5a059 0%, #8e6d2f 100%);
+            background: linear-gradient(135deg, var(--accent) 0%, #8e6d2f 100%);
         }
 
         /* Custom transitions */
-        .transition-premium {
-            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        .transition-premium { transition: all 0.6s var(--easing); }
+
+        .product-card {
+            transition: transform 0.6s var(--easing), opacity 0.6s var(--easing);
         }
 
-        .product-card:hover .product-img {
-            transform: scale(1.08);
+        .product-card:hover .product-img { transform: scale(1.06); }
+        
+        .btn-premium {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s var(--easing);
         }
+        
+        .btn-premium::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 120%;
+            height: 120%;
+            background: rgba(255,255,255,0.1);
+            transform: translate(-50%, -50%) scale(0);
+            border-radius: 50%;
+            transition: transform 0.6s var(--easing);
+        }
+        
+        .btn-premium:active::after { transform: translate(-50%, -50%) scale(1); }
 
         /* Hide scrollbars but keep functionality */
         .no-scrollbar::-webkit-scrollbar { display: none; }
@@ -60,14 +85,23 @@
 
         /* Cart Drawer Animation */
         #cart-drawer {
-            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+            transition: transform 0.8s var(--easing);
+        }
+
+        @keyframes kenburns {
+            0% { transform: scale(1.1) translate(0,0); }
+            100% { transform: scale(1.2) translate(-2%, -2%); }
+        }
+        
+        .animate-kenburns {
+            animation: kenburns 30s linear infinite alternate;
         }
     </style>
 </head>
 <body class="selection:bg-[#c5a059] selection:text-black">
 
     <!-- Header / Navigation -->
-    <nav class="fixed top-0 w-full z-[60] glass-panel px-6 py-5 flex justify-between items-center">
+    <nav class="fixed top-0 w-full z-[60] glass-panel px-6 py-4 md:py-6 flex justify-between items-center transition-all duration-500">
         <div class="flex flex-col">
             <h1 class="serif text-2xl font-bold tracking-tighter uppercase leading-none">
                 Floripa <span class="text-[#c5a059]">Grãos</span>
@@ -84,25 +118,30 @@
     </nav>
 
     <!-- Hero Section -->
-    <section class="relative h-[90vh] flex items-center justify-center overflow-hidden">
+    <section class="relative h-screen flex items-center justify-center overflow-hidden">
         <div class="absolute inset-0 z-0">
             <img src="assets/banner-hero-1.jpg" 
-                 class="w-full h-full object-cover opacity-50 scale-110 animate-[kenburns_20s_ease_infinite]" alt="Atmosphere">
-            <div class="absolute inset-0 bg-gradient-to-b from-[#0a0a0a]/0 via-[#0a0a0a]/40 to-[#0a0a0a]"></div>
+                 class="w-full h-full object-cover opacity-60 animate-kenburns" alt="Floripa Premium Coffee Interior">
+            <div class="absolute inset-0 bg-gradient-to-b from-[#0a0a0a]/80 via-transparent to-[#0a0a0a]"></div>
         </div>
         
         <div class="relative z-10 text-center px-4 max-w-4xl">
-            <div class="overflow-hidden mb-4">
-                <span class="block text-[#c5a059] uppercase tracking-[0.5em] text-xs animate__animated animate__fadeInUp">Crafted in Santa Catarina</span>
+            <div class="mb-6 flex justify-center items-center gap-3 animate__animated animate__fadeInDown">
+                <span class="h-[1px] w-8 bg-[#c5a059]"></span>
+                <span class="text-[#c5a059] uppercase tracking-[0.4em] text-[10px] font-bold">Florianópolis Specialty Coffee</span>
+                <span class="h-[1px] w-8 bg-[#c5a059]"></span>
             </div>
-            <h2 class="serif text-6xl md:text-9xl mb-8 leading-[0.9] animate__animated animate__fadeInUp animate__delay-1s">
+            <h2 class="serif text-6xl md:text-[10rem] mb-10 leading-[0.85] animate__animated animate__fadeInUp animate__delay-1s tracking-tighter">
                 Onde o <span class="italic font-light">mar</span> encontra o <span class="text-[#c5a059]">grão</span>.
             </h2>
-            <div class="animate__animated animate__fadeInUp animate__delay-2s">
-                <a href="#menu" class="group relative inline-flex items-center gap-4 px-12 py-5 bg-white text-black font-bold uppercase tracking-widest text-xs rounded-full overflow-hidden transition-all hover:pr-16">
-                    <span class="relative z-10">Explorar Cardápio</span>
-                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="absolute right-6 opacity-0 group-hover:opacity-100 transition-all"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            <div class="flex flex-col md:flex-row gap-6 justify-center items-center animate__animated animate__fadeInUp animate__delay-2s">
+                <a href="#menu" class="btn-premium group flex items-center gap-4 px-10 py-5 bg-[#c5a059] text-black font-bold uppercase tracking-widest text-[10px] rounded-full transition-all hover:bg-white">
+                    <span>Inicia Pedido Automático</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
                 </a>
+                <p class="text-gray-400 text-xs font-light italic opacity-80 max-w-[200px] text-left border-l border-white/20 pl-4">
+                    Sua experiência de café especial direto no WhatsApp em segundos.
+                </p>
             </div>
         </div>
     </section>
@@ -112,10 +151,10 @@
         <div class="max-w-7xl mx-auto px-6">
             <!-- Categories Filter -->
             <div id="filter-container" class="flex gap-3 overflow-x-auto py-8 no-scrollbar sticky top-[72px] z-40 bg-[#0a0a0a]/80 backdrop-blur-md">
-                <button onclick="filterCategory('all', this)" class="filter-btn px-8 py-3 rounded-full text-[10px] font-bold uppercase tracking-widest bg-[#c5a059] text-black transition-premium flex-shrink-0">All</button>
-                <button onclick="filterCategory('espresso', this)" class="filter-btn px-8 py-3 rounded-full text-[10px] font-bold uppercase tracking-widest glass-panel hover:border-[#c5a059] transition-premium flex-shrink-0">Espresso</button>
-                <button onclick="filterCategory('specialties', this)" class="filter-btn px-8 py-3 rounded-full text-[10px] font-bold uppercase tracking-widest glass-panel hover:border-[#c5a059] transition-premium flex-shrink-0">Specialties</button>
-                <button onclick="filterCategory('bakery', this)" class="filter-btn px-8 py-3 rounded-full text-[10px] font-bold uppercase tracking-widest glass-panel hover:border-[#c5a059] transition-premium flex-shrink-0">Bakery</button>
+                <button onclick="filterCategory('all', this)" class="filter-btn px-8 py-3 rounded-full text-[9px] font-bold uppercase tracking-[0.2em] bg-[#c5a059] text-black transition-premium flex-shrink-0">Coleção Completa</button>
+                <button onclick="filterCategory('espresso', this)" class="filter-btn px-8 py-3 rounded-full text-[9px] font-bold uppercase tracking-[0.2em] glass-panel hover:border-[#c5a059] transition-premium flex-shrink-0">Espresso & Origem</button>
+                <button onclick="filterCategory('specialties', this)" class="filter-btn px-8 py-3 rounded-full text-[9px] font-bold uppercase tracking-[0.2em] glass-panel hover:border-[#c5a059] transition-premium flex-shrink-0">Assinaturas da Casa</button>
+                <button onclick="filterCategory('bakery', this)" class="filter-btn px-8 py-3 rounded-full text-[9px] font-bold uppercase tracking-[0.2em] glass-panel hover:border-[#c5a059] transition-premium flex-shrink-0">Bakery & Brunch</button>
             </div>
 
             <!-- Product Grid -->
@@ -295,13 +334,13 @@
     </main>
 
     <!-- Footer Premium -->
-    <footer class="bg-[#0a0a0a] border-t border-white/5 pt-16 pb-12 px-6 relative z-10">
-        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-10">
-            <div class="flex flex-col">
+    <footer class="bg-[#0a0a0a] border-t border-white/5 pt-20 pb-12 px-6 relative z-10">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-12">
+            <div class="md:col-span-2 flex flex-col">
                 <h2 class="serif text-3xl font-bold uppercase tracking-tighter mb-4">
                     FLORIPA <span class="text-[#c5a059]">GRÃOS</span>
                 </h2>
-                <p class="text-gray-500 text-sm leading-relaxed max-w-xs italic">
+                <p class="text-gray-500 text-sm leading-relaxed max-w-sm italic opacity-70">
                     Cafés especiais e lifestyle inspirados na Ilha da Magia.
                 </p>
             </div>
@@ -324,16 +363,17 @@
                 </div>
             </div>
 
-            <div class="flex flex-col justify-end items-start md:items-end">
-                <div class="text-[9px] text-gray-600 tracking-[0.3em] uppercase space-y-2">
-                    <p>Florianópolis, Santa Catarina</p>
-                    <p>© 2024 Floripa Grãos</p>
+            <div class="md:col-span-4 border-t border-white/5 mt-10 pt-10 flex flex-col md:flex-row justify-between items-center">
+                <div class="text-[10px] text-gray-600 tracking-[0.3em] uppercase flex flex-col md:flex-row gap-4">
+                    <span>Florianópolis, SC</span>
+                    <span class="hidden md:inline">•</span>
+                    <span>© 2024 Floripa Grãos</span>
                 </div>
                 <!-- Marca de agua: Hecho con vantu -->
-                <div class="mt-6 flex items-center gap-2 opacity-30 hover:opacity-100 transition-opacity">
-                    <span class="text-[8px] uppercase tracking-widest font-bold">Hecho con</span>
-                    <span class="serif italic text-sm text-[#c5a059]">vantu</span>
-                </div>
+                <a href="#" class="mt-6 md:mt-0 flex items-center gap-3 opacity-20 hover:opacity-100 transition-premium">
+                    <span class="text-[8px] uppercase tracking-[0.4em] font-bold">Concept by</span>
+                    <span class="serif italic text-lg text-[#c5a059] leading-none">vantu</span>
+                </a>
             </div>
         </div>
     </footer>
@@ -393,8 +433,13 @@
             const cards = document.querySelectorAll('.product-card');
             cards.forEach(card => {
                 const isMatch = category === 'all' || card.dataset.category === category;
-                card.style.display = isMatch ? 'block' : 'none';
-                if(isMatch) card.classList.add('animate__fadeIn');
+                if(isMatch) {
+                    card.classList.remove('opacity-0', 'scale-95', 'hidden');
+                    card.classList.add('opacity-100', 'scale-100', 'block');
+                } else {
+                    card.classList.add('opacity-0', 'scale-95', 'hidden');
+                    card.classList.remove('opacity-100', 'scale-100', 'block');
+                }
             });
         }
 
@@ -409,8 +454,8 @@
             
             // Visual feedback on cart icon
             const badge = document.getElementById('cart-count');
-            badge.classList.add('scale-150');
-            setTimeout(() => badge.classList.remove('scale-150'), 300);
+            badge.classList.add('scale-150', 'coffee-gradient');
+            setTimeout(() => badge.classList.remove('scale-150'), 400);
         }
 
         function updateQuantity(index, delta) {
